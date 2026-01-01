@@ -465,14 +465,14 @@ _git_to_jj_translate_checkout() {
     local args="$1"
     
     if [[ "$args" == "-b "* ]]; then
-        # git checkout -b <name> [base] -> jj new [base] && jj bookmark create <name> -r @-
+        # git checkout -b <name> [base] -> jj bookmark create <name> [-r base]
         local rest="${args#-b }"
         local name="${rest%% *}"
         local base="${rest#* }"
         if [[ "$name" == "$base" ]]; then
-            echo "jj new && jj bookmark create $name -r @-"
+            echo "jj bookmark create $name"
         else
-            echo "jj new $base && jj bookmark create $name -r @-"
+            echo "jj bookmark create $name -r $base"
         fi
     elif [[ "$args" == "-- "* ]]; then
         # git checkout -- <paths> -> jj restore <paths>
@@ -492,15 +492,15 @@ _git_to_jj_translate_switch() {
     local args="$1"
     
     if [[ "$args" == "-c "* || "$args" == "--create "* ]]; then
-        # git switch -c <name> [base] -> jj new [base] && jj bookmark create <name> -r @-
+        # git switch -c <name> [base] -> jj bookmark create <name> [-r base]
         local rest="${args#-c }"
         rest="${rest#--create }"
         local name="${rest%% *}"
         local base="${rest#* }"
         if [[ "$name" == "$base" ]]; then
-            echo "jj new && jj bookmark create $name -r @-"
+            echo "jj bookmark create $name"
         else
-            echo "jj new $base && jj bookmark create $name -r @-"
+            echo "jj bookmark create $name -r $base"
         fi
     else
         # git switch <branch> -> jj new <branch>
